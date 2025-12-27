@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- saved from url=(0160)file:///C:/Users/mansoriyan/Desktop/after%20js%20idea/%D8%AC%D9%85%D8%B9/New%20folder%20(7)/%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%87%20%D8%AF%D8%B1%D8%B5%D8%AF.html -->
+<html lang="fa"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاسبه درصد آزمون</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            text-align: center;
+            padding: 50px;
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            margin: auto;
+            color: #333;
+        }
+        h2 {
+            color: #444;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff4757;
+        }
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #222;
+        }
+        .total-questions {
+            font-size: 18px;
+            margin-top: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>محاسبه درصد آزمون</h2>
+        <input type="number" id="correct" placeholder="تعداد سوالات درست">
+        <input type="number" id="wrong" placeholder="تعداد سوالات غلط">
+        <input type="number" id="unanswered" placeholder="تعداد سوالات نزده">
+        <button onclick="calculate()">محاسبه درصد</button>
+        <div id="result">درصد نهایی شما: -٪</div>
+        <div class="total-questions" id="total">تعداد کل سوالات: -</div>
+    </div>
+
+    <script>
+        function calculate() {
+            let correct = parseInt(document.getElementById("correct").value) || 0;
+            let wrong = parseInt(document.getElementById("wrong").value) || 0;
+            let unanswered = parseInt(document.getElementById("unanswered").value) || 0;
+            
+            let totalQuestions = correct + wrong + unanswered;
+            if (totalQuestions === 0) {
+                document.getElementById("result").innerHTML = "لطفاً تعداد سوالات را وارد کنید.";
+                document.getElementById("total").innerHTML = "";
+                return;
+            }
+            
+            let percentage = (((3 * correct) - wrong) / (3 * totalQuestions)) * 100;
+            percentage = percentage.toFixed(2); // نمایش دو رقم اعشار
+
+            document.getElementById("result").innerHTML = `درصد نهایی شما: ${percentage}٪`;
+            document.getElementById("total").innerHTML = `تعداد کل سوالات: ${totalQuestions}`;
+        }
+    </script>
+
+
+
+</body></html>
